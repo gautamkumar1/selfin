@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { Sparkles } from "lucide-react";
 
 export function WaitlistHero() {
   const [email, setEmail] = useState("");
@@ -23,12 +22,45 @@ export function WaitlistHero() {
   return (
     <>
       {/* Badge */}
-      <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[rgba(214,255,0,0.18)] bg-[rgba(214,255,0,0.04)] px-[10px] py-1.5">
-        <Sparkles className="h-3.5 w-3.5 text-[#d6ff00]" />
-        <span className="text-[11px] leading-4 text-[#d6ff00]">
-          Available in early 2025
-        </span>
-      </div>
+      <motion.div 
+        initial={{ opacity: 0, y: -10, scale: 0.95 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ 
+          duration: 0.5, 
+          ease: [0.4, 0, 0.2, 1],
+          delay: 0.1
+        }}
+        whileHover={{ 
+          scale: 1.05,
+          borderColor: "rgba(214,255,0,0.35)",
+          backgroundColor: "rgba(214,255,0,0.08)",
+          boxShadow: "0 4px 16px rgba(214,255,0,0.15)",
+        }}
+        className="mb-3 inline-flex items-center gap-2 rounded-full border border-[rgba(214,255,0,0.18)] bg-[rgba(214,255,0,0.04)] px-[10px] py-1.5 cursor-pointer"
+      >
+        <motion.img 
+          src="https://selfin.app/yc-logo.png" 
+          alt="Y Combinator" 
+          className="h-3.5 w-3.5"
+          animate={{ 
+            rotate: [0, 5, -5, 0],
+          }}
+          transition={{ 
+            duration: 2,
+            repeat: Infinity,
+            repeatDelay: 3,
+            ease: "easeInOut"
+          }}
+        />
+        <motion.span 
+          className="text-[11px] leading-4 text-[#d6ff00]"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.3 }}
+        >
+          Backed by Y Combinator
+        </motion.span>
+      </motion.div>
 
       {/* Headline */}
       <h1
@@ -62,10 +94,6 @@ export function WaitlistHero() {
       >
         <div className="relative flex-1">
           <motion.input
-            whileHover={{
-              borderColor: "rgba(214,255,0,0.25)",
-              boxShadow: "0 6px 18px rgba(214,255,0,0.08)",
-            }}
             whileFocus={{
               borderColor: "rgba(214,255,0,0.7)",
               boxShadow: "0 6px 28px rgba(214,255,0,0.15)",
@@ -78,7 +106,7 @@ export function WaitlistHero() {
             required
             disabled={isSubmitting || isSubmitted}
             className={cn(
-              "h-11 w-full rounded-lg border border-[rgba(255,255,255,0.04)] bg-[rgba(255,255,255,0.02)]",
+              "h-11 w-full rounded-lg border border-[rgba(214,255,0,0.25)] bg-[rgba(255,255,255,0.02)]",
               "px-3.5 py-2.5 text-base text-[#e6e6e6]",
               "placeholder:text-[rgba(230,230,230,0.18)]",
               "focus:outline-none focus:ring-0",
