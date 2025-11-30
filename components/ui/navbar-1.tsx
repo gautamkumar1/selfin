@@ -5,6 +5,22 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { motion } from "framer-motion";
 
+const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  e.preventDefault();
+  const targetId = href === "/" || href === "" ? "home" : href.replace("/", "");
+  const element = document.getElementById(targetId);
+  if (element) {
+    const offset = 100; // Offset for fixed navbar
+    const elementPosition = element.getBoundingClientRect().top;
+    const offsetPosition = elementPosition + window.pageYOffset - offset;
+
+    window.scrollTo({
+      top: offsetPosition,
+      behavior: "smooth",
+    });
+  }
+};
+
 export function Navbar1() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -36,20 +52,24 @@ export function Navbar1() {
 
         {/* Desktop Links */}
         <div className="hidden md:flex items-center gap-8">
-          {["Home", "Features", "Pricing", "Contact"].map((item) => (
-            <Link
-              href={`/${item.toLowerCase() === "home" ? "" : item.toLowerCase()}`}
-              key={item}
-              className="relative text-sm text-white/80 hover:text-white transition"
-            >
-              {item}
-              <motion.span
-                className="absolute left-0 -bottom-1 h-[2px] w-full bg-lime-400 origin-left scale-x-0"
-                whileHover={{ scaleX: 1 }}
-                transition={{ duration: 0.3 }}
-              />
-            </Link>
-          ))}
+          {["Home", "Features", "Pricing", "Contact"].map((item) => {
+            const href = item.toLowerCase() === "home" ? "/" : `/${item.toLowerCase()}`;
+            return (
+              <a
+                href={href}
+                onClick={(e) => handleSmoothScroll(e, href)}
+                key={item}
+                className="relative text-sm text-white/80 hover:text-white transition cursor-pointer"
+              >
+                {item}
+                <motion.span
+                  className="absolute left-0 -bottom-1 h-[2px] w-full bg-lime-400 origin-left scale-x-0"
+                  whileHover={{ scaleX: 1 }}
+                  transition={{ duration: 0.3 }}
+                />
+              </a>
+            );
+          })}
         </div>
 
         {/* CTA Button */}
@@ -77,16 +97,22 @@ export function Navbar1() {
           transition={{ duration: 0.2 }}
           className="mt-4 flex flex-col gap-4 md:hidden"
         >
-          {["Home", "Features", "Pricing", "Contact"].map((item) => (
-            <Link
-              href={`/${item.toLowerCase() === "home" ? "" : item.toLowerCase()}`}
-              key={item}
-              className="text-white/80 hover:text-white transition text-base"
-              onClick={() => setOpen(false)}
-            >
-              {item}
-            </Link>
-          ))}
+          {["Home", "Features", "Pricing", "Contact"].map((item) => {
+            const href = item.toLowerCase() === "home" ? "/" : `/${item.toLowerCase()}`;
+            return (
+              <a
+                href={href}
+                onClick={(e) => {
+                  handleSmoothScroll(e, href);
+                  setOpen(false);
+                }}
+                key={item}
+                className="text-white/80 hover:text-white transition text-base cursor-pointer"
+              >
+                {item}
+              </a>
+            );
+          })}
 
           <Link
             href="/waitlist"

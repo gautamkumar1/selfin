@@ -22,10 +22,11 @@ export default function Home() {
 
       {/* HERO SECTION — CENTERED */}
       <motion.div
+        id="home"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className="relative z-10 w-full max-w-[980px] mx-auto mt-40 text-center"
+        className="relative z-10 w-full max-w-[980px] mx-auto mt-40 text-center scroll-mt-24"
       >
         <WaitlistHero />
       </motion.div>
@@ -54,20 +55,33 @@ export default function Home() {
 
       {/* FEATURE SECTION */}
       <motion.div
+          id="features"
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.35 }}
-          className="relative z-10 w-full max-w-[1100px] mx-auto mt-20"
+          className="relative z-10 w-full max-w-[1100px] mx-auto mt-20 scroll-mt-24"
         >
           <Feature />
         </motion.div>
 
+        {/* PRICING SECTION - Placeholder */}
+        <motion.div
+          id="pricing"
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.38 }}
+          className="relative z-10 w-full max-w-[1100px] mx-auto mt-20 scroll-mt-24"
+        >
+          {/* Pricing content will be added here */}
+        </motion.div>
+
         {/* CONTACT SECTION */}
 <motion.div
+  id="contact"
   initial={{ opacity: 0, y: 15 }}
   animate={{ opacity: 1, y: 0 }}
   transition={{ duration: 0.6, delay: 0.4 }}
-  className="relative z-10 w-full max-w-[1100px] mx-auto mt-10 pb-10"
+  className="relative z-10 w-full max-w-[1100px] mx-auto mt-10 pb-10 scroll-mt-24"
 >
   <GetInTouch />
 </motion.div>
